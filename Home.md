@@ -15,10 +15,7 @@ mkdir -p $cesium_root
 cd $cesium_root
 
 # Clone the repository
-git init
-git remote add origin git@github.com:xavier150/UnrealEngine_MMVSBuild.git
-git fetch origin $dev_branch --depth 1
-git checkout -b $dev_branch FETCH_HEAD
+git clone --branch $dev_branch git@github.com:xavier150/UnrealEngine_MMVSBuild.git $cesium_root
 
 # Check that the working tree is clean
 git status
@@ -50,9 +47,7 @@ git status
 ### Case 1: No conflicts
 ```powershell
 # Check the staged changes before committing
-git diff --cached --check
-git diff --cached --stat
-git diff --cached
+git diff --stat "$target_branch..$dev_branch"
 
 # Push the resolved changes
 git push origin $dev_branch
@@ -68,9 +63,7 @@ git add .
 git status
 
 # Check the staged changes before committing
-git diff --cached --check
-git diff --cached --stat
-git diff --cached
+git diff --stat "$target_branch..$dev_branch"
 
 # Commit and push the resolved changes
 git commit -m "Merge tag '$target_branch' into $dev_branch"

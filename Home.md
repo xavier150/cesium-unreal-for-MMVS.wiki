@@ -4,7 +4,7 @@
 Open a new PowerShell window for Engine preparation.
 ```powershell
 $cesium_root = "M:\cesium-unreal-for-MMVS"
-$target_branch = "v2.30.0"
+$target_branch = "v2.32.0"
 $dev_branch = "mmvs_dev" # The development branch for MMVS updates.
 ```
 
@@ -40,7 +40,7 @@ git fetch upstream
 
 ```powershell
 # Merge the target branch into the current branch keeping the fork changes
-git merge $target_branch
+git merge $target_branch #To escape Vim: Press Esc, then type :wq and hit Enter
 git status
 ```
 
